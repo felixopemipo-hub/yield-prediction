@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rice Yield Prediction</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            padding:30px;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+            text-align:center;
+            color:green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Rice Yield Prediction System</h2>
+
+<input id="Area_Planted_ha" placeholder="Area Planted (ha)">
+<input id="Area_Harvested_ha" placeholder="Area Harvested (ha)">
+<input id="ALLSKY_SFC_SW_DWN" placeholder="Solar Radiation">
+<input id="PRECTOTCORR" placeholder="Rainfall">
+<input id="RH2M" placeholder="Relative Humidity">
+<input id="T2M" placeholder="Temperature">
+<input id="WS2M" placeholder="Wind Speed">
+
+<button onclick="predictYield()">
+Predict Yield
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+async function predictYield(){
+
+const data = {
+
+Area_Planted_ha:
+document.getElementById("Area_Planted_ha").value,
+
+Area_Harvested_ha:
+document.getElementById("Area_Harvested_ha").value,
+
+ALLSKY_SFC_SW_DWN:
+document.getElementById("ALLSKY_SFC_SW_DWN").value,
+
+PRECTOTCORR:
+document.getElementById("PRECTOTCORR").value,
+
+RH2M:
+document.getElementById("RH2M").value,
+
+T2M:
+document.getElementById("T2M").value,
+
+WS2M:
+document.getElementById("WS2M").value
+
+};
+
+const response = await fetch(
+"https://YOURUSERNAME.pythonanywhere.com/predict",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+}
+);
+
+const result = await response.json();
+
+document.getElementById("result").innerHTML =
+"Predicted Yield: " +
+result.predicted_yield;
+
+}
+
+</script>
+
+</body>
+</html>
